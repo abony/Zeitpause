@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796566002370,
+      "tag": "0000_zeitpause_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796568518710,
+      "tag": "0001_restrict_profiles_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796577497809,
+      "tag": "0002_allow_pdf_capsules",
+      "breakpoints": true
+    }
+  ]
+}
