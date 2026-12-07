@@ -1,3 +1,9 @@
+# Environment files and local cache
+.env
+.env.*
+!.env.example
+.oj-cache/
+
 # Logs
 logs
 *.log
