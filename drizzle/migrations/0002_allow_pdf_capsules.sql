@@ -1,0 +1,2 @@
+ALTER TABLE public.capsules DROP CONSTRAINT IF EXISTS capsules_media_type_check;
+ALTER TABLE public.capsules ADD CONSTRAINT capsules_media_type_check CHECK (media_type IN ('voice','picture','video','pdf'));
