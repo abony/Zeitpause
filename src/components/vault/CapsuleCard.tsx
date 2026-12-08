@@ -27,6 +27,7 @@ export function CapsuleCard(props: {
   onBlock: () => void;
   onDelete: () => void;
   onInspect: () => void;
+  onDownloadCertificate: () => void;
   onCopyHash: () => void;
 }) {
   const { item: r } = props;
@@ -43,7 +44,22 @@ export function CapsuleCard(props: {
         </div>
         <div className="flex items-center justify-between text-xs font-mono text-ink-3">
           <span>SHA-256: {r.sha256.slice(0, 18)}…</span>
-          <button type="button" onClick={props.onInspect} className="text-brand hover:underline font-sans font-semibold">Inspect Certificate</button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={props.onInspect}
+              className="text-brand hover:underline font-sans font-semibold"
+            >
+              Inspect Certificate
+            </button>
+            <button
+              type="button"
+              onClick={props.onDownloadCertificate}
+              className="text-brand hover:underline font-sans font-semibold"
+            >
+              Download Proof Certificate
+            </button>
+          </div>
         </div>
       </article>
     );
@@ -145,8 +161,23 @@ export function CapsuleCard(props: {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <button type="button" onClick={props.onCopyHash} className="text-xs font-mono text-ink-3 hover:underline">Copy SHA-256 Hash</button>
-          <button type="button" onClick={props.onInspect} className="px-3 py-1.5 rounded-lg bg-brand-soft text-brand border border-brand-line text-xs font-semibold">Inspect Proof Certificate</button>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={props.onCopyHash} className="text-xs font-mono text-ink-3 hover:underline">Copy SHA-256 Hash</button>
+            <button
+              type="button"
+              onClick={props.onInspect}
+              className="text-xs font-semibold text-brand hover:underline"
+            >
+              Inspect Proof Certificate
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={props.onDownloadCertificate}
+            className="px-3 py-1.5 rounded-lg bg-brand-soft text-brand border border-brand-line text-xs font-semibold"
+          >
+            Download Proof Certificate
+          </button>
         </div>
       </div>
     </article>
