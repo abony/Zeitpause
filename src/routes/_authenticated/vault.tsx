@@ -2,12 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
+import QRCode from "qrcode";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { deleteCapsule, getFeed, getMediaUrl, type FeedItem } from "@/lib/vault.functions";
 import { initials, myProfileQuery } from "@/lib/profile";
 import { CapsuleCard } from "@/components/vault/CapsuleCard";
 import { CertificateDialog } from "@/components/vault/CertificateDialog";
+import { buildProofCertificateHtml } from "@/lib/proof-certificate";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const FILTERS = ["all", "public", "private", "scheduled", "incoming"] as const;
@@ -126,6 +128,36 @@ function VaultPage() {
     toast("Access code applied");
   }
 
+  async function downloadCertificate(item: FeedItem) {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      toast.error("Allow pop-ups to open the printable certificate.");
+      return;
+    }
+    printWindow.opener = null;
+    printWindow.document.write(
+      "<!doctype html><title>Preparing certificate</title><p>Preparing proof certificate…</p>",
+    );
+    printWindow.document.close();
+
+    try {
+      const capsuleUrl = new URL("/vault", window.location.origin);
+      capsuleUrl.searchParams.set("q", item.id);
+      const qrDataUrl = await QRCode.toDataURL(capsuleUrl.toString(), {
+        errorCorrectionLevel: "H",
+        margin: 1,
+        width: 280,
+      });
+      printWindow.document.open();
+      printWindow.document.write(buildProofCertificateHtml(item, capsuleUrl.toString(), qrDataUrl));
+      printWindow.document.close();
+    } catch (error) {
+      printWindow.close();
+      console.error("downloadProofCertificate", error);
+      toast.error("Could not create the proof certificate.");
+    }
+  }
+
   const activeCount = (feed.data?.items ?? []).filter((r) => !r.deletedAt).length;
   const chip = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap";
 
@@ -206,6 +238,7 @@ function VaultPage() {
               onBlock={() => block.mutate(r.sender.handle)}
               onDelete={() => setToDelete(r.id)}
               onInspect={() => setInspect(r)}
+              onDownloadCertificate={() => { void downloadCertificate(r); }}
               onCopyHash={() => { navigator.clipboard.writeText(r.sha256); toast("SHA-256 copied"); }}
             />
           ))}
