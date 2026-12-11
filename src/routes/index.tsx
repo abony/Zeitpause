@@ -24,6 +24,12 @@ const FEATURES = [
   ["Time-capsules", "Public, private with an access code, or opening at a time you choose."],
 ] as const;
 
+const USE_CASES = [
+  ["Protect Creative Work", "Timestamp drafts, designs, or code before sharing them."],
+  ["Document Apartment Handovers", "Seal move-in or move-out photos and videos with a verifiable time."],
+  ["Seal Client Deliverables", "Record exact delivery times and file integrity for project milestones."],
+] as const;
+
 function Index() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -54,6 +60,26 @@ function Index() {
             </div>
           ))}
         </div>
+        <section aria-labelledby="use-cases-title" className="space-y-5">
+          <div className="max-w-2xl space-y-2">
+            <h2 id="use-cases-title" className="text-2xl font-bold tracking-tight text-ink">Real-World Use Cases</h2>
+            <p className="text-sm text-ink-2">Create a timestamped, tamper-evident record for everyday moments that matter.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {USE_CASES.map(([title, description]) => (
+              <article key={title} className="bg-surface border border-line rounded-2xl p-5 shadow-vault space-y-2">
+                <h3 className="text-sm font-bold text-ink">{title}</h3>
+                <p className="text-xs leading-relaxed text-ink-3">{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section aria-labelledby="timestamp-proof-title" className="bg-surface border border-line rounded-2xl p-6 sm:p-8 shadow-vault space-y-3">
+          <h2 id="timestamp-proof-title" className="text-xl font-bold tracking-tight text-ink">What Cryptographic Timestamping Proves</h2>
+          <p className="max-w-4xl text-sm leading-relaxed text-ink-2">
+            Zeitpause records that a specific file existed unchanged at a specific UTC time by preserving its upload timestamp and SHA-256 fingerprint. This is supporting technical evidence only; it is not a substitute for a notary, legal advice, or a court-certified service.
+          </p>
+        </section>
       </main>
     </div>
   );
