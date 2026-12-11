@@ -120,6 +120,24 @@ export function CapsuleCard(props: {
     media = <div className="p-3.5 rounded-xl bg-page border border-line"><audio controls src={props.mediaUrl} className="w-full h-10" /></div>;
   } else if (r.mediaType === "picture") {
     media = <div className="rounded-xl overflow-hidden border border-line bg-black"><img src={props.mediaUrl} alt={`Sealed capsule ${r.id}`} className="w-full max-h-80 object-contain mx-auto" /></div>;
+  } else if (r.mediaType === "pdf") {
+    media = (
+      <div className="space-y-3">
+        <iframe
+          src={props.mediaUrl}
+          title={`PDF viewer for capsule ${r.id}`}
+          className="w-full h-[min(70vh,48rem)] rounded-xl border border-line bg-white"
+        />
+        <a
+          href={props.mediaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex px-3.5 py-2 rounded-lg bg-brand text-brand-ink hover:bg-brand-hover font-bold text-xs"
+        >
+          Open PDF in New Tab
+        </a>
+      </div>
+    );
   } else {
     media = <div className="rounded-xl overflow-hidden border border-line bg-black"><video controls src={props.mediaUrl} className="w-full max-h-80 mx-auto" /></div>;
   }
